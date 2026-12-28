@@ -1,0 +1,39 @@
+<html>
+    <body>
+        <h1>Bag Report</h1>
+        <hr>
+        <label for="mode-select">Select report mode</label>
+        <select id="mode-select">
+            <option value="webhook_and_sound" selected>Webhook & sound</option>
+            <option value="webhook">Webhook</option>
+            <option value="sound">Sound</option>
+        </select>
+        <label for="webhook-url"></label>
+        <input type="text" id="webhook-url" placeholder="Enter webhook URL">
+        <script src="popup.js" type="module"></script>
+    </body>
+    <style>
+        * {
+            margin: 4px;
+            padding: 0;
+        }
+        html {
+            width: 192px;
+            height: 128px;
+            overflow-x: hidden;
+        }
+        body {
+            background-color: #1f1f1f;
+        }
+        h1, label, select, input {
+            color: white;
+        }
+        #mode-select, #webhook-url {
+            background-color: oklab(0.26239 0.00252313 -0.00890189);
+        }
+        #webhook-url {
+            border: 1px solid gray;
+            box-shadow: none;
+        }
+    </style>
+</html>

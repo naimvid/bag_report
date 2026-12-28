@@ -1,0 +1,25 @@
+{
+  "name": "Bag Report",
+  "description": "Notifies bags reported in reborn general through sound and/or a webhook",
+  "version": "0.1.0",
+  "manifest_version": 3,
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://discord.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+        "matches": [
+            "https://discord.com/*"
+        ],
+        "js": [ "index.js" ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "author": "naimv"
+}
