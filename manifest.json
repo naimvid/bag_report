@@ -1,7 +1,7 @@
 {
   "name": "Bag Report",
   "description": "Notifies bags reported in reborn general through sound and/or a webhook",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "manifest_version": 3,
   "permissions": ["storage"],
   "host_permissions": [

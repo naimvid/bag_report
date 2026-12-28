@@ -20,7 +20,6 @@ class BagListener {
     }
 
     constructor() {
-        this.WEBHOOK_URL = prompt('Enter Discord Webhook URL');
         this.messageObserver = new MutationObserver(this.#mutationCallback.bind(this));
         this.messageObserver.observe(document.documentElement, this.constructor.SETTINGS.observerConfig);
 
@@ -58,7 +57,6 @@ class BagListener {
 
                 chrome.runtime.sendMessage({
                     type: "BAG_REPORT",
-                    webhookUrl: this.WEBHOOK_URL,
                     title: keywordDetected.charAt(0).toUpperCase() + keywordDetected.slice(1),
                     content: content,
                     url: `${window.location.origin}${window.location.pathname}/${messageId}`
