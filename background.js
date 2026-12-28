@@ -1,9 +1,16 @@
 chrome.runtime.onMessage.addListener(messageListener);
 
-const { WEBHOOK_URL } = await chrome.storage.sync.get(['webhookUrl']);
+const webhookUrlPromise = chrome.storage.sync.get(['webhookUrl']);
+webhookUrlPromise.then(loadWebhookUrl);
+
+let webhookUrl;
+
+function loadWebhookUrl(url) {
+    webhookUrl = url.webhookUrl;
+}
 
 function messageListener(message) {
-    if (message.type != "BAG_REPORT") return;
+    if (message.type != "BAG_REPORT" || !webhookUrl) return;
     const content = {
         "content": "",
         "embeds": [
@@ -16,7 +23,7 @@ function messageListener(message) {
         ],
     }
 
-    fetch(WEBHOOK_URL, {
+    fetch(webhookUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
